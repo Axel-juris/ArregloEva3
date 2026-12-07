@@ -6,22 +6,17 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import java.util.List;
-
 @Configuration
 public class DatosIniciales {
 
-    // Cuentas ficticias: las mismas que usaba la app con Room
     @Bean
-    CommandLineRunner cargarUsuarios(UsuarioRepository repo) {
+    CommandLineRunner initUsuarios(UsuarioRepository repo) {
         return args -> {
             if (repo.count() == 0) {
-                repo.saveAll(List.of(
-                        new Usuario(null, "Carlos Supervisor", "supervisor@duoc.cl", "clave123", "SUPERVISOR"),
-                        new Usuario(null, "Ana Ejecutivo", "ana@duoc.cl", "clave123", "EJECUTIVO"),
-                        new Usuario(null, "Bruno Ejecutivo", "bruno@duoc.cl", "clave123", "EJECUTIVO"),
-                        new Usuario(null, "Carla Ejecutivo", "carla@duoc.cl", "clave123", "EJECUTIVO")
-                ));
+                repo.save(new Usuario("Carlos Supervisor", "supervisor@radar.cl", "1234", "SUPERVISOR"));
+                repo.save(new Usuario("Ana Ejecutiva", "ejecutivo@radar.cl", "1234", "EJECUTIVO"));
+                repo.save(new Usuario("Admin Sistema", "admin@radar.cl", "1234", "ADMINISTRADOR"));
+                repo.save(new Usuario("Luis Auditor", "auditor@radar.cl", "1234", "AUDITOR"));
             }
         };
     }
